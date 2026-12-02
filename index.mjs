@@ -113,7 +113,10 @@ export function mount(host){
   const guest=host.session?.()?.public?.kind==='anonymous';
   const sharedAccountHome=workspaceHome&&!guest;
   let homeDescription='Each terminal has its own shell. They share a temporary home that resets when Linux restarts or the page reloads.';
-  if(workspaceHome)homeDescription=guest
+  if(host.terminal.workspacePath) homeDescription=guest
+    ?'Save under '+host.terminal.workspacePath+' to see your files in WebOS Files. Sign in to keep them in your account.'
+    :'The Files workspace is mounted at '+host.terminal.workspacePath+'. Use /tmp for temporary work.';
+  else if(workspaceHome)homeDescription=guest
     ?'Your Linux home appears in this guest session’s temporary My files. Download files you want to keep before ending the session.'
     :'Your Linux home is the same workspace shown in My files. Use /tmp for temporary work.';
   guide.append(
